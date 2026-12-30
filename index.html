@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://apis.google.com https://www.googletagmanager.com; connect-src 'self' https://talihli.pages.dev https://*.googleapis.com https://*.firebaseio.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.firebaseapp.com; frame-src https://*.firebaseapp.com https://accounts.google.com; img-src 'self' data: blob: https://*.google-analytics.com https://www.googletagmanager.com https://lh3.googleusercontent.com; style-src 'self' 'unsafe-inline'; font-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Talihli · 1 milyar TL'n olsa ne yapardın? İkramiye simülatörü</title>
+  <meta name="description" content="Yılbaşı büyük ikramiyesi sana çıksa ne yapardın? Ücretsiz ikramiye simülatörü: İstanbul haritasında gerçek fiyatlarla harca, biriktir, ev ve işletme al, iyilik yap. Gerçek para yok.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="https://gorkemgulyaz.github.io/talihli/">
+  <meta name="google-site-verification" content="ElDVquMZWEPms8HuizjDp7Ubz2C0i2XnedQclM711V8">
+  <meta name="theme-color" content="#111214">
+  <meta property="og:title" content="Talihli · 1 milyar TL'n olsa ne yapardın?">
+  <meta property="og:description" content="İstanbul haritasında, gerçek fiyatlarla hızlı akan bir yıl. Harca, biriktir, ev al, iyilik yap. Sonunda fişini paylaş.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://gorkemgulyaz.github.io/talihli/">
+  <meta property="og:image" content="https://gorkemgulyaz.github.io/talihli/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Talihli: büyük ikramiye sana çıktı, 1.000.000.000 TL. İzometrik İstanbul haritası.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Talihli · 1 milyar TL'n olsa ne yapardın?">
+  <meta name="twitter:image" content="https://gorkemgulyaz.github.io/talihli/og.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://gorkemgulyaz.github.io/talihli/#site", "name": "Talihli", "alternateName": "Talihli ikramiye simülatörü", "url": "https://gorkemgulyaz.github.io/talihli/", "inLanguage": "tr"}, {"@type": "WebApplication", "@id": "https://gorkemgulyaz.github.io/talihli/#app", "name": "Talihli", "url": "https://gorkemgulyaz.github.io/talihli/", "description": "1 milyar TL'lik büyük ikramiye sana çıksa bir yılda ne yapardın? İstanbul haritasında gerçek ve tarihli fiyatlarla harca, bankada biriktir, ev ve işletme al, iyilik yap. Simülasyondur; gerçek para, ödül ya da çekiliş yoktur.", "applicationCategory": "GameApplication", "operatingSystem": "Web tarayıcısı", "inLanguage": "tr", "isAccessibleForFree": true, "image": "https://gorkemgulyaz.github.io/talihli/og.png", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TRY"}, "author": {"@type": "Person", "name": "Görkem Gülyaz"}, "isPartOf": {"@id": "https://gorkemgulyaz.github.io/talihli/#site"}}]}</script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111214'/%3E%3Cpath d='M16 6l2.4 7.6L26 16l-7.6 2.4L16 26l-2.4-7.6L6 16l7.6-2.4z' fill='%23D8FF3C'/%3E%3C/svg%3E">
+  <link rel="preload" href="fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="img/iso/sprites.json?v=202612301049" as="fetch" crossorigin>
+  <link rel="stylesheet" href="css/app.css?v=202612301049">
+  <link rel="stylesheet" href="css/city.css?v=202612301049">
+</head>
+<body class="v2">
+  <a class="skip" href="#dock">Menüye geç</a>
+
+  <header class="top">
+    <div class="top__inner">
+      <a class="brand" href="./" aria-label="Talihli ana sayfa">
+        <span class="brand__mark" aria-hidden="true"><svg class="shape brand__flower" viewBox="0 0 100 100" aria-hidden="true" fill="currentColor"><circle cx="50.00" cy="28.00" r="22"/><circle cx="70.92" cy="43.20" r="22"/><circle cx="62.93" cy="67.80" r="22"/><circle cx="37.07" cy="67.80" r="22"/><circle cx="29.08" cy="43.20" r="22"/><circle cx="50" cy="50" r="18"/></svg></span>
+        <span class="brand__word">talihli</span>
+      </a>
+
+      <div class="clock" aria-label="Oyun saati">
+        <div class="clock__row">
+          <span class="clock__date mono" id="gameDate">1 Ocak 2027</span>
+          <span class="clock__hour mono" id="gameHour">07:00</span>
+          <span class="clock__phase" id="gamePhase">Yılbaşı</span>
+        </div>
+        <div class="clock__bar" aria-hidden="true"><span id="yearBar"></span></div>
+      </div>
+
+      <div class="speed" role="group" aria-label="Oyun hızı">
+        <button class="speed__btn" data-speed="0" aria-label="Duraklat" aria-pressed="false"></button>
+        <button class="speed__btn mono" data-speed="1" aria-label="1 kat hız" aria-pressed="true">1×</button>
+        <button class="speed__btn mono" data-speed="2" aria-label="2 kat hız" aria-pressed="false">2×</button>
+        <button class="speed__btn mono" data-speed="4" aria-label="4 kat hız" aria-pressed="false">4×</button>
+        <button class="speed__btn mono" data-speed="8" aria-label="8 kat hız" aria-pressed="false">8×</button>
+      </div>
+
+      <button class="soundbtn" id="soundBtn" type="button" aria-pressed="true" aria-label="Ses"></button>
+      <button class="account" id="accountBtn" type="button" aria-haspopup="dialog"></button>
+    </div>
+  </header>
+
+  <main id="main" class="city">
+    <div class="mapwrap" id="mapWrap">
+      <canvas id="city" role="img" aria-label="İstanbul haritası: evlerin, arabaların, dükkânlar ve restoranlar. Haritadaki her şeye alt menüden de ulaşabilirsin."></canvas>
+      <div class="maploading mono" aria-hidden="true">İstanbul kuruluyor…</div>
+
+      <section class="hud" id="hudCash" aria-labelledby="cashLabel">
+        <p class="hud__label" id="cashLabel">kasada</p>
+        <p class="hud__cash mono" id="cash" aria-live="off">1.000.000.000 TL</p>
+        <button class="hud__more" id="hudMore" type="button" aria-expanded="false" aria-controls="hudStats" aria-label="Servet ayrıntıları"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <dl class="hud__stats" id="hudStats">
+          <div class="hud__wealth"><dt>toplam servet</dt><dd class="mono" id="wealth">—</dd><dd class="mono hud__delta" id="wealthDelta" aria-live="off"></dd></div>
+          <div><dt>başlangıç fiyatlarıyla <button class="tip" type="button" data-tip="Toplam servetin, oyundaki enflasyon düşülerek 1 Ocak 2027 fiyatlarına çevrilmiş hali." aria-label="Açıklama">?</button></dt><dd class="mono" id="realWealth">—</dd></div>
+          <div class="hud__idle"><dt>kasa mevduatta dursa <button class="tip" type="button" data-tip="Kasadaki para mevduatta dursaydı stopaj düşülmüş günlük faizi bu kadar olurdu (oyunda faiz gerçeğin 2 katı)." aria-label="Açıklama">?</button></dt><dd class="mono" id="idle">—</dd></div>
+        </dl>
+      </section>
+
+      <div class="mapctl" role="group" aria-label="Harita">
+        <button class="mapctl__btn" id="zoomIn" type="button" aria-label="Yakınlaştır"></button>
+        <button class="mapctl__btn" id="zoomOut" type="button" aria-label="Uzaklaştır"></button>
+        <button class="mapctl__btn" id="homeBtn" type="button" aria-label="Evime git"></button>
+        <button class="mapctl__btn" id="fullBtn" type="button" aria-label="Tam ekran" aria-pressed="false"></button>
+      </div>
+
+      <div class="ticker" aria-hidden="true"><div class="ticker__track" id="ticker"></div></div>
+      <div class="mapstack" id="mapStack">
+        <section class="evcard" id="evCard" aria-live="polite" aria-label="İstek" hidden></section>
+        <section class="gbanner" id="gBanner" aria-label="Oyununu kaydet" hidden>
+          <p class="gbanner__text"><b>Misafir olarak oynuyorsun.</b> Google ile kaydet, oyunun başka cihazda da açılsın.</p>
+          <div class="gbanner__actions">
+            <button class="btn btn--accent btn--sm" id="gBannerGo" type="button">Google ile kaydet</button>
+            <button class="btn btn--ghost btn--sm" id="gBannerLater" type="button">Sonra</button>
+          </div>
+        </section>
+      </div>
+      <div class="citytip" id="cityTip" hidden></div>
+
+      <aside class="drawer" id="drawer" aria-labelledby="drawerTitle" hidden>
+        <button class="drawer__grab" id="drawerGrab" type="button" aria-label="Paneli büyüt" aria-expanded="false"></button>
+        <div class="drawer__head">
+          <div class="drawer__titles">
+            <p class="drawer__eyebrow mono" id="drawerEyebrow"></p>
+            <h2 class="drawer__title" id="drawerTitle" tabindex="-1"></h2>
+          </div>
+          <button class="btn btn--ghost btn--sm" id="drawerAll" type="button" hidden>tüm alışveriş</button>
+          <button class="drawer__close" id="drawerClose" type="button" aria-label="Paneli kapat"></button>
+        </div>
+        <div class="drawer__body" id="drawerBody">
+          <div class="panel" id="panel"></div>
+          <div class="paper" id="livePaper" hidden>
+            <div class="paper__head">
+              <span class="paper__title">fiş</span>
+              <span class="paper__seed mono" id="seedLabel"></span>
+            </div>
+            <ol class="paper__log mono" id="log"></ol>
+            <div class="paper__totals mono" id="paperTotals"></div>
+            <button class="btn btn--ink btn--block" id="finishBtn" type="button">Yılı bitir, fişi kes</button>
+          </div>
+          <footer class="foot">
+            <p>Talihli bir simülasyondur. Gerçek para, ödül ya da çekiliş yoktur; şans oyunu değildir. Milli Piyango İdaresi ve lisans sahibiyle bağlantısı yoktur. Yatırım tavsiyesi değildir; yılın gidişatı oyun senaryosudur, tahmin değildir. Marka adları yalnızca ürünü tanıtmak için yazılır; markalarla bağlantımız yoktur.</p>
+            <p>Fiyatlar gerçek ve tarihlidir (<span id="dataDate"></span>). <a href="kaynaklar.html">Kaynaklar</a> · <a href="kullanim-sartlari.html">Kullanım şartları</a> · <a href="aydinlatma-metni.html">Aydınlatma metni</a> · <a href="cerez-politikasi.html">Çerez politikası</a> · <button class="linkbtn" id="cookiePrefs" type="button">Çerez tercihleri</button></p>
+          </footer>
+        </div>
+      </aside>
+    </div>
+
+    <nav class="dock" id="dock" aria-label="Menü"></nav>
+  </main>
+
+  <!-- Açılış -->
+  <div class="overlay overlay--full" id="intro" role="dialog" aria-modal="true" aria-labelledby="introTitle" hidden>
+    <div class="intro">
+      <div class="intro__shapes" data-shapes="flower:in-s1,plus:in-s3"></div>
+      <p class="tag tag--lemon">31 aralık gecesi</p>
+      <h1 id="introTitle" class="intro__title">yılbaşı sabahı.<br>biletin elinde.</h1>
+      <p class="intro__lead">Maaşlı bir çalışansın. Dün gece çekiliş yapıldı, biletine henüz bakmadın. Adını yaz, bileti kontrol et.</p>
+      <ul class="intro__facts">
+        <li>Başlangıç fiyatları gerçek ve tarihli.</li>
+        <li>Sonrası oyun senaryosu; tahmin değil. Bu hafta herkes aynı senaryoyu oynuyor.</li>
+        <li>Oyunda kripto dışındaki getiriler gerçeğin 2 katı; işletmeler ortalama 5 ayda kendini öder.</li>
+        <li>Gerçek para, ödül ya da çekiliş yok.</li>
+      </ul>
+      <form class="intro__form" id="introForm" autocomplete="off">
+        <label class="intro__ask mono" for="playerName">adın</label>
+        <div class="intro__row">
+          <input class="intro__name" id="playerName" name="ad" maxlength="22" placeholder="adını yaz" required>
+          <button class="btn btn--accent btn--lg" type="submit">bileti kontrol et</button>
+        </div>
+      </form>
+      <div class="intro__actions"><button class="btn btn--ghost" id="resumeBtn" type="button" hidden>Kaldığım yerden devam</button></div>
+      <p class="intro__seed mono" id="introSeed"></p>
+      <p class="intro__legal mono">Milli Piyango İdaresi ve lisans sahibiyle bağlantısı yoktur. <a href="kullanim-sartlari.html">Kullanım şartları</a> · <a href="aydinlatma-metni.html">Aydınlatma metni</a> · <a href="cerez-politikasi.html">Çerez politikası</a></p>
+    </div>
+  </div>
+
+  <!-- Fiş -->
+  <div class="overlay" id="receiptModal" role="dialog" aria-modal="true" aria-labelledby="receiptTitle" hidden>
+    <div class="sheet sheet--receipt">
+      <button class="sheet__close" type="button" data-close aria-label="Kapat"></button>
+      <h2 class="sheet__title" id="receiptTitle">Yılın fişi</h2>
+      <div class="receipt-preview"><canvas id="receiptCanvas" width="1080" height="1920" aria-label="Fiş görseli"></canvas></div>
+      <section class="board" id="board" aria-live="polite"></section>
+      <div class="sheet__actions">
+        <button class="btn btn--accent" id="continueBtn" type="button" hidden>Devam et</button>
+        <button class="btn btn--ghost" id="shareBtn" type="button">Paylaş</button>
+        <button class="btn btn--ghost" id="downloadBtn" type="button">İndir</button>
+        <button class="btn btn--ghost" id="againBtn" type="button">Yeniden oyna</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ay özeti -->
+  <div class="overlay overlay--full" id="monthModal" role="dialog" aria-modal="true" aria-labelledby="monthTitle" hidden>
+    <div class="scene" id="monthScene">
+      <div class="scene__shapes" data-shapes="ring:sc-s1,flower:sc-s2"></div>
+      <p class="tag" id="monthEyebrow">ay özeti</p>
+      <h2 class="scene__title" id="monthTitle">ocak bitti.</h2>
+      <p class="mtotal" id="monthTotal"></p>
+      <dl class="mstats" id="monthStats"></dl>
+      <p class="mnote" id="monthNote"></p>
+      <div class="scene__actions">
+        <label class="check"><input type="checkbox" id="skipMonths"> Ay özetlerini gösterme</label>
+        <button class="btn btn--accent" id="monthContinue" type="button">Şubat ile devam et</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hesap -->
+  <!-- Bilet: ikramiye ve vergi -->
+  <div class="overlay overlay--full ticketov" id="ticketModal" role="dialog" aria-modal="true" aria-labelledby="ticketTitle" hidden>
+    <canvas class="confetti" id="confetti" aria-hidden="true"></canvas>
+    <div class="ticketov__in">
+      <div class="ticket" id="ticket">
+        <p class="ticket__eyebrow mono">yılbaşı çekilişi · 31.12.2026</p>
+        <p class="ticket__no mono" id="ticketNo"></p>
+        <p class="ticket__name" id="ticketName"></p>
+        <p class="ticket__stamp mono" id="ticketStamp">büyük ikramiye</p>
+      </div>
+      <h2 class="ticketov__title" id="ticketTitle">büyük ikramiye sana çıktı.</h2>
+      <dl class="ticketov__sum mono" id="ticketSum"></dl>
+      <p class="ticketov__note" id="ticketNote"></p>
+      <button class="btn btn--accent btn--lg" id="ticketGo" type="button">kasaya geçir</button>
+    </div>
+  </div>
+
+  <!-- Kısa tanıtım -->
+  <div class="coach" id="coach" role="dialog" aria-modal="true" aria-labelledby="coachText" hidden>
+    <div class="coach__hole" id="coachHole"></div>
+    <div class="coach__card" id="coachCard">
+      <p class="coach__step mono" id="coachStep"></p>
+      <p class="coach__text" id="coachText"></p>
+      <div class="coach__actions"><button class="btn btn--ghost btn--sm" id="coachSkip" type="button">atla</button><button class="btn btn--accent btn--sm" id="coachNext" type="button">ileri</button></div>
+    </div>
+  </div>
+
+  <!-- İş: istifa ya da devam, patron konuşması -->
+  <div class="overlay" id="jobModal" role="dialog" aria-modal="true" aria-labelledby="jobTitle" hidden>
+    <div class="sheet job">
+      <h2 class="sheet__title" id="jobTitle">yarın işe gidiyor musun?</h2>
+      <div id="jobBody"></div>
+    </div>
+  </div>
+
+  <!-- İsim verme -->
+  <div class="overlay" id="nameModal" role="dialog" aria-modal="true" aria-labelledby="nameTitle" hidden>
+    <form class="sheet" id="nameForm" autocomplete="off">
+      <button class="sheet__close" type="button" data-close aria-label="Kapat"></button>
+      <h2 class="sheet__title" id="nameTitle"></h2>
+      <p class="group__note" id="nameNote"></p>
+      <input class="intro__name intro__name--dark" id="nameInput" maxlength="28" required>
+      <div class="sheet__actions"><button class="btn btn--buy" id="nameOk" type="submit">tamam</button></div>
+    </form>
+  </div>
+
+  <!-- At yarışı -->
+  <div class="overlay overlay--full raceov" id="raceModal" role="dialog" aria-modal="true" aria-labelledby="raceTitle" hidden>
+    <div class="race">
+      <p class="race__eyebrow mono" id="raceEyebrow"></p>
+      <h2 class="race__title" id="raceTitle"></h2>
+      <p class="race__meta mono" id="raceMeta"></p>
+      <p class="race__call" id="raceCall" aria-live="polite"></p>
+      <div class="race__track" id="raceTrack"></div>
+      <div class="race__result" id="raceResult" hidden></div>
+      <div class="race__actions"><button class="btn btn--ghost btn--sm" id="raceSkip" type="button">sonucu göster</button><button class="btn btn--accent" id="raceOk" type="button" hidden>tamam</button></div>
+    </div>
+  </div>
+
+  <!-- Haftalık sıralama -->
+  <div class="overlay" id="boardModal" role="dialog" aria-modal="true" aria-labelledby="boardTitle" hidden>
+    <div class="sheet">
+      <button class="sheet__close" type="button" data-close aria-label="Kapat"></button>
+      <h2 class="sheet__title" id="boardTitle">sıralama</h2>
+      <section class="board" id="board2" aria-live="polite"></section>
+    </div>
+  </div>
+
+  <!-- İki ayrı kayıt: hangisi? -->
+  <div class="overlay" id="saveModal" role="dialog" aria-modal="true" aria-labelledby="saveTitle" hidden>
+    <div class="sheet">
+      <h2 class="sheet__title" id="saveTitle">iki oyun bulundu</h2>
+      <div id="saveBody"></div>
+    </div>
+  </div>
+
+  <div class="overlay" id="accountModal" role="dialog" aria-modal="true" aria-labelledby="accountTitle" hidden>
+    <div class="sheet">
+      <button class="sheet__close" type="button" data-close aria-label="Kapat"></button>
+      <h2 class="sheet__title" id="accountTitle">Hesap</h2>
+      <div id="accountBody"></div>
+    </div>
+  </div>
+
+  <!-- Çerez bandı -->
+  <div class="consent" id="consent" role="region" aria-label="Çerez tercihi" hidden>
+    <p>İznin olursa siteyi nasıl kullandığını ölçmek için analitik çerez kullanıyoruz. <a href="cerez-politikasi.html">Ayrıntılar</a></p>
+    <div class="consent__actions">
+      <button class="btn btn--ghost" id="consentDeny" type="button">Reddet</button>
+      <button class="btn btn--ghost" id="consentAccept" type="button">Kabul et</button>
+    </div>
+  </div>
+
+  <div class="wipe" id="wipe" aria-hidden="true"></div>
+  <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+
+  <script type="module" src="js/boot.js?v=202612301049"></script>
+</body>
+</html>

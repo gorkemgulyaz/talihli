@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://gorkemgulyaz.github.io/talihli/sitemap.xml
